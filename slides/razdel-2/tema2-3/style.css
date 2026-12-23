@@ -1,0 +1,150 @@
+/* 2.3: базовый слой тот же, что в 2.1 и 2.2. Ниже - токены и примитивы темы. */
+.slidev-layout {
+  font-size: 1.35rem !important;
+}
+
+.slidev-layout.default {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow-y: auto;
+}
+
+/* Блоки не сжимаются: переполнение видно сразу, а не прячется за сжатием */
+.slidev-layout.default > * {
+  flex-shrink: 0;
+}
+
+:root {
+  --slidev-code-font-size: 15px;
+  --slidev-code-line-height: 22px;
+  --slidev-theme-primary: #2563eb;
+
+  --c-ink: #1d1c1a;
+  --c-muted: #6b6b6b;
+  --c-line: #d8d8d8;
+  --c-paper: #ffffff;
+  --c-soft: #f4f6fa;
+
+  --c-http: #2563eb;   /* запрос, маршрут, параметр */
+  --c-ok: #15803d;     /* успешный ответ */
+  --c-bad: #b91c1c;    /* отказ */
+  --c-doc: #7c3aed;    /* OpenAPI и документация */
+  --c-wait: #b45309;   /* ожидание и event loop */
+}
+
+/* Абзац сразу под заголовком несёт содержание: делаем его контрастным */
+.slidev-layout h1 + p { opacity: 0.8; }
+/* Единый размер таблиц на всех слайдах */
+.slidev-layout table { font-size: 0.82em; }
+.slidev-layout td, .slidev-layout th { padding-top: 0.35em; padding-bottom: 0.35em; }
+/* Нижний отступ последнего блока не должен вызывать прокрутку слайда */
+.slidev-layout.default > :last-child,
+.slidev-layout.default > :last-child > :last-child { margin-bottom: 0 !important; }
+
+/* --- примитивы темы --- */
+
+.kicker {
+  font-size: 0.6em;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--c-muted);
+}
+
+.cards {
+  display: grid;
+  gap: 0.7em;
+}
+.cards.c2 { grid-template-columns: 1fr 1fr; }
+.cards.c3 { grid-template-columns: repeat(3, 1fr); }
+
+.card {
+  border: 1.5px solid var(--c-line);
+  border-radius: 0.5em;
+  padding: 0.55em 0.7em;
+  background: var(--c-paper);
+}
+.card h3 {
+  margin: 0 0 0.15em;
+  font-size: 0.92em;
+}
+.card p {
+  margin: 0;
+  font-size: 0.78em;
+  opacity: 0.85;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.62em;
+  line-height: 1.5;
+  padding: 0 0.45em;
+  border-radius: 1em;
+  background: var(--c-soft);
+  color: var(--c-muted);
+  font-weight: 600;
+}
+.tag.http { background: rgba(37, 99, 235, 0.13); color: var(--c-http); }
+.tag.doc { background: rgba(124, 58, 237, 0.13); color: var(--c-doc); }
+.tag.wait { background: rgba(180, 83, 9, 0.13); color: var(--c-wait); }
+
+.note {
+  border-left: 3px solid var(--c-http);
+  background: rgba(37, 99, 235, 0.08);
+  padding: 0.4em 0.75em;
+  font-size: 0.82em;
+}
+.note.doc {
+  border-left-color: var(--c-doc);
+  background: rgba(124, 58, 237, 0.08);
+  color: var(--c-ink);
+}
+.note.wait {
+  border-left-color: var(--c-wait);
+  background: rgba(180, 83, 9, 0.08);
+  color: var(--c-ink);
+}
+
+.flow {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin: 0.35em 0;
+}
+.flow .card {
+  flex: 1;
+  text-align: center;
+}
+.flow .arrow {
+  color: var(--c-muted);
+  font-size: 1.25em;
+}
+.flow .arrow::before {
+  content: "→";
+}
+
+.muted { opacity: 0.62; }
+.small { font-size: 0.8em; }
+.tiny { font-size: 0.7em; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.ok { color: var(--c-ok); }
+.bad { color: var(--c-bad); }
+.doc { color: var(--c-doc); }
+.wait { color: var(--c-wait); }
+
+/* HTTP-запрос как размеченный текст, без отдельной схемы */
+.http {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78em;
+  line-height: 1.55;
+  background: var(--c-soft);
+  border-radius: 0.45em;
+  padding: 0.55em 0.7em;
+}
+.http .mth { color: var(--c-http); font-weight: 700; }
+.http .pth { color: var(--c-ink); font-weight: 700; }
+.http .qry { background: rgba(180, 83, 9, 0.18); border-radius: 0.2em; padding: 0 0.15em; }
+.http .hdr { color: var(--c-muted); }
+.http .bdy { color: var(--c-ink); }
+.http .mark { background: rgba(37, 99, 235, 0.16); border-radius: 0.2em; padding: 0 0.15em; }

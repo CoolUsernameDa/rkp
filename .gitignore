@@ -1,4 +1,10 @@
 node_modules
 dist
 .slidev
+.check
 *.log
+lecture.pdf
+*- Slidev.pdf
+*- Slidev.tar.gz
+slides/razdel-2/do-not-open/
+slides/razdel-2/do-not-open.zip
