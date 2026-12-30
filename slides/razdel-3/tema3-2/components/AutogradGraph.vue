@@ -17,7 +17,7 @@ const s = computed(() => Math.max(0, Math.min(2, props.step)))
         <div class="node param">
           <span class="nm">w</span>
           <b>{{ g.w }}</b>
-          <span class="g" v-if="s >= 1">grad {{ g.grad_w }}</span>
+          <span v-if="s >= 1" class="g">grad {{ g.grad_w }}</span>
         </div>
         <div class="node">
           <span class="nm">x</span>
@@ -26,7 +26,7 @@ const s = computed(() => Math.max(0, Math.min(2, props.step)))
         <div class="node param">
           <span class="nm">b</span>
           <b>{{ g.b }}</b>
-          <span class="g" v-if="s >= 1">grad {{ g.grad_b }}</span>
+          <span v-if="s >= 1" class="g">grad {{ g.grad_b }}</span>
         </div>
       </div>
 
@@ -44,7 +44,7 @@ const s = computed(() => Math.max(0, Math.min(2, props.step)))
         <div class="node op">
           <span class="nm">loss</span>
           <b>{{ g.loss }}</b>
-          <span class="calc">(z - y)^2, y = {{ g.target }}</span>
+          <span class="calc">(z - y)², y = {{ g.target }}</span>
         </div>
       </div>
 
@@ -67,16 +67,15 @@ const s = computed(() => Math.max(0, Math.min(2, props.step)))
       </div>
     </div>
 
-    <div class="note" v-if="s === 0">
-      Прямой проход сохраняет историю операций. Веса w и b помечены
-      <span class="mono">requires_grad=True</span>.
+    <div v-if="s === 0" class="note">
+      Прямой проход сохраняет историю операций. Веса <code>w</code> и <code>b</code> помечены
+      <code>requires_grad=True</code>.
     </div>
-    <div class="note back-note" v-else-if="s === 1">
-      <span class="mono">loss.backward()</span> прошёл по графу назад и записал
-      производные в <span class="mono">w.grad</span> и <span class="mono">b.grad</span>.
-      Веса при этом ещё не изменились.
+    <div v-else-if="s === 1" class="note back-note">
+      <code>loss.backward()</code> прошёл по графу назад и записал производные в
+      <code>w.grad</code> и <code>b.grad</code>. Веса при этом ещё не изменились.
     </div>
-    <div class="note ok-note" v-else>
+    <div v-else class="note ok-note">
       Оптимизатор сдвинул веса против градиента. Ошибка на том же примере
       упала с {{ g.loss }} до {{ g.loss_after }}.
     </div>
@@ -85,10 +84,10 @@ const s = computed(() => Math.max(0, Math.min(2, props.step)))
 
 <style scoped>
 .ag {
-  font-size: 0.76em;
+  font-size: 0.78em;
   display: flex;
   flex-direction: column;
-  gap: 0.5em;
+  gap: 0.6em;
 }
 .graph {
   display: grid;
@@ -98,9 +97,9 @@ const s = computed(() => Math.max(0, Math.min(2, props.step)))
 }
 .col { display: flex; flex-direction: column; gap: 0.35em; }
 .node {
-  border: 1.5px solid var(--c-line);
-  border-radius: 0.42em;
-  padding: 0.28em 0.45em;
+  border: 1px solid var(--c-line);
+  border-radius: 0.5em;
+  padding: 0.3em 0.45em;
   background: var(--c-paper);
   display: flex;
   flex-direction: column;
@@ -120,7 +119,7 @@ const s = computed(() => Math.max(0, Math.min(2, props.step)))
 }
 .calc, .small { font-size: 0.78em; color: var(--c-muted); }
 .g {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.82em;
   color: var(--c-grad);
 }
@@ -161,7 +160,11 @@ const s = computed(() => Math.max(0, Math.min(2, props.step)))
 .note {
   border-left: 3px solid var(--c-param);
   background: rgba(234, 88, 12, 0.07);
-  padding: 0.3em 0.6em;
+  padding: 0.35em 0.65em;
+  min-height: 2.9em;
+  display: flex;
+  align-items: center;
+  line-height: 1.3;
 }
 .note.back-note {
   border-left-color: var(--c-grad);
@@ -170,5 +173,12 @@ const s = computed(() => Math.max(0, Math.min(2, props.step)))
 .note.ok-note {
   border-left-color: var(--c-ok);
   background: rgba(21, 128, 61, 0.07);
+}
+.note code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: rgba(0, 0, 0, 0.05);
+  padding: 0 0.25em;
+  border-radius: 3px;
 }
 </style>
